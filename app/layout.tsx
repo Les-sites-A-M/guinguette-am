@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Poppins } from "next/font/google";
+import { TawkWidget } from "@/components/TawkWidget";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-creme text-noir font-sans overflow-x-hidden">
         {children}
+        <TawkWidget />
       </body>
     </html>
   );
