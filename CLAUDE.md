@@ -6,7 +6,9 @@ Website for Abel & Maël's guinguette, built from the Claude Design brand-guidel
 handoff bundle. The original brand guidelines file is checked into this repo at
 `docs/brand-guidelines/Guinguette A&M - Brand Guidelines.dc.html` (colors, type,
 logo lockups — see "Stack" below for how those values were applied). This `site/`
-directory is its own git repo, pushed to GitHub `mael12854/guinguette-am`.
+directory is its own git repo, pushed to GitHub `Les-sites-A-M/guinguette-am`
+(transferred from the personal repo `mael12854/guinguette-am` on 2026-11-29 —
+same repo/history, new owner).
 
 ## Stack
 
@@ -16,7 +18,7 @@ directory is its own git repo, pushed to GitHub `mael12854/guinguette-am`.
 - Tailwind CSS v4 with brand OKLCH tokens (bois, terracotta, vert, creme, velux,
   blanc-casse, noir) defined in `app/globals.css`.
 - Fonts: Fraunces (headings/logo) + Poppins (body), via `next/font/google`.
-- Deployed on Vercel, auto-deploy from GitHub `mael12854/guinguette-am` `main`.
+- Deployed on Vercel, auto-deploy from GitHub `Les-sites-A-M/guinguette-am` `main`.
 
 ## Brand/content decisions (don't reintroduce old versions)
 
@@ -25,8 +27,10 @@ directory is its own git repo, pushed to GitHub `mael12854/guinguette-am`.
   Explicitly rejected: "Maison Artoré", "chez Dominique et Dominique Artoré".
   Footer only says "chez les grands-parents de Maël".
 - Footer includes a "Les Studios A&M" section linking to
-  `https://beta-les-studios-aetm.netlify.app` (Abel & Maël's other project, a
-  film/theatre collective with Maya and Martin) and a "Lire le blog →" link.
+  `https://studios-am.vercel.app` (Abel & Maël's other project, a film/theatre
+  collective with Maya and Martin — moved off Netlify to its own Vercel
+  project, `studios-am`, under the same `projets-de-mael` Vercel team; was
+  `https://beta-les-studios-aetm.netlify.app`) and a "Lire le blog →" link.
 - Dark/night mode was explored once (published as a one-off Artifact preview) and
   explicitly rejected — stay on the day/light design.
 - No stock photos. As of the homepage's "Où nous trouver" section, real imagery
@@ -71,13 +75,27 @@ directory is its own git repo, pushed to GitHub `mael12854/guinguette-am`.
 
 Global git config in this environment rewrites `https://github.com/` to a local
 proxy (`url.http://local_proxy@127.0.0.1:.../git/.insteadof`) that returns 403 for
-pushes. Simplest fix: call `add_repo` (owner `mael12854`, repo `guinguette-am`,
+pushes. Simplest fix: call `add_repo` (owner `Les-sites-A-M`, repo `guinguette-am`,
 access `push`) — it attaches the repo with working push credentials and
 reconfigures `origin` to the plain GitHub URL, no token/env juggling needed.
 `git push` then just works. (Fallback if `add_repo` isn't available: push with
 a token in a one-off `-c http.extraHeader="Authorization: Basic ..."`, never
 written to disk — the user has chosen to keep reusing the same GitHub PAT
 rather than regenerate one per session, their explicit call.)
+
+**Repo transferred from `mael12854/guinguette-am` to the `Les-sites-A-M`
+org on 2026-11-29.** `add_repo` refuses to attach the new owner/repo pair
+in a session that already has the old `mael12854/guinguette-am` checked
+out at the same path (`<cwd>/guinguette-am`) — same repo name, different
+owner, one checkout slot. If this happens again: either start a fresh
+session with `Les-sites-A-M/guinguette-am` as the source, or — if a GitHub
+403 names a missing org authorization — tell the user the Claude GitHub
+App needs to be (re)installed/authorized for `Les-sites-A-M` (org owner,
+via https://github.com/apps/claude/installations/select_target or
+claude.ai → Settings → Connectors → GitHub). Also worth the user double-
+checking Vercel's own GitHub App install still covers the new org (Vercel
+dashboard → this project → Settings → Git), since that's a separate
+authorization from Claude's and transfers don't always carry it over.
 
 **Push straight to `main`, every time, without asking first or waiting for a
 PR.** The user explicitly said re-asking each time is friction they don't
