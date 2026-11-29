@@ -41,7 +41,7 @@ export function Footer() {
           <p className="text-sm leading-relaxed max-w-2xl">
             En dehors de la guinguette, Abel et Maël animent aussi{" "}
             <a
-              href="https://beta-les-studios-aetm.netlify.app"
+              href="https://studios-am.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[oklch(0.85_0.05_60)] underline hover:text-blanc-casse"
